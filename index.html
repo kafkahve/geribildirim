@@ -3,87 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kafe Geri Bildirim</title>
+  <title>KAFKAHVE — Geri Bildirim</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+
+    .screen { transition: opacity 0.25s ease, transform 0.25s ease; }
+    .screen.hidden { display: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeUp { animation: fadeUp 0.35s ease forwards; }
+
+    textarea::placeholder { color: rgba(161,161,170,0.5); }
+    textarea:focus { outline: none; }
+  </style>
 </head>
-<body class="min-h-screen bg-amber-50 flex items-center justify-center p-4">
+<body class="min-h-screen bg-zinc-900 flex items-center justify-center p-5">
 
   <!-- Karşılama Ekranı -->
-  <section
-    id="welcome-screen"
-    class="w-full max-w-sm transition-all duration-300"
-  >
-    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center gap-6">
-      <div class="text-3xl font-extrabold text-amber-700 tracking-widest text-center">KAFKAHVE</div>
-      <h1 class="text-2xl font-bold text-amber-800 text-center">Merhaba ☕</h1>
-      <p class="text-gray-500 text-center text-sm">Görüşünüzü bizimle paylaşın</p>
+  <section id="welcome-screen" class="screen w-full max-w-sm animate-fadeUp">
+    <div class="bg-zinc-800 rounded-3xl p-8 shadow-2xl shadow-black/40 flex flex-col items-center gap-6">
 
-      <button
-        id="btn-sikayet"
-        class="w-full min-h-[48px] px-6 py-3 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white text-lg font-semibold rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-400"
-      >
-        😤 Şikayetim Var
+      <!-- Marka -->
+      <div class="flex flex-col items-center gap-1 pt-1">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500 flex items-center justify-center mb-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-white">KAFKAHVE</h1>
+        <p class="text-xs text-zinc-500 font-medium tracking-widest uppercase">Geri Bildirim</p>
+      </div>
+
+      <div class="w-full h-px bg-zinc-700"></div>
+
+      <p class="text-zinc-400 text-sm text-center leading-relaxed">
+        Deneyiminizi bizimle paylaşın.<br/>Görüşleriniz bizi daha iyi yapıyor.
+      </p>
+
+      <!-- Şikayet Butonu -->
+      <button id="btn-sikayet"
+        class="w-full min-h-[56px] px-6 py-4 rounded-2xl font-semibold text-sm
+               bg-zinc-700 text-zinc-100
+               hover:bg-zinc-600 active:scale-[0.98]
+               transition-all duration-150
+               focus:outline-none focus:ring-2 focus:ring-zinc-500
+               flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-rose-500/15 flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+          </svg>
+        </span>
+        <span>Şikayetim Var</span>
       </button>
 
-      <button
-        id="btn-oneri"
-        class="w-full min-h-[48px] px-6 py-3 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-lg font-semibold rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400"
-      >
-        💡 Sen Olsan Ne Yapardın?
+      <!-- Öneri Butonu -->
+      <button id="btn-oneri"
+        class="w-full min-h-[56px] px-6 py-4 rounded-2xl font-semibold text-sm
+               bg-amber-500 text-white
+               hover:bg-amber-400 active:scale-[0.98]
+               transition-all duration-150
+               focus:outline-none focus:ring-2 focus:ring-amber-400
+               flex items-center gap-3">
+        <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+          </svg>
+        </span>
+        <span>Sen Olsan Ne Yapardın?</span>
       </button>
+
     </div>
   </section>
 
   <!-- Form Ekranı -->
-  <section
-    id="form-screen"
-    class="w-full max-w-sm transition-all duration-300 hidden"
-  >
-    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col gap-5">
-      <h2
-        id="form-title"
-        class="text-xl font-bold text-amber-800"
-      ></h2>
+  <section id="form-screen" class="screen hidden w-full max-w-sm">
+    <div class="bg-zinc-800 rounded-3xl p-8 shadow-2xl shadow-black/40 flex flex-col gap-5">
+
+      <div class="flex items-center justify-between">
+        <h1 class="text-base font-bold text-white tracking-tight">KAFKAHVE</h1>
+        <button id="back-to-welcome-btn" class="text-zinc-500 hover:text-zinc-300 transition-colors duration-150 p-1 -mr-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="w-full h-px bg-zinc-700"></div>
+
+      <h2 id="form-title" class="text-xl font-semibold text-white"></h2>
 
       <textarea
         id="feedback-text"
         rows="5"
-        class="w-full border border-gray-300 rounded-xl p-3 text-gray-700 resize-none focus:outline-none focus:ring-2 focus:ring-amber-400 transition-colors duration-200"
-        placeholder=""
-      ></textarea>
+        class="w-full rounded-2xl p-4 text-sm text-zinc-100 resize-none
+               bg-zinc-900 border border-zinc-700
+               focus:border-amber-500 focus:ring-1 focus:ring-amber-500
+               transition-all duration-150"
+        placeholder=""></textarea>
 
-      <p
-        id="error-msg"
-        class="text-red-500 text-sm hidden"
-      ></p>
+      <p id="error-msg" class="text-rose-400 text-xs hidden -mt-2 px-1"></p>
 
-      <button
-        id="submit-btn"
-        class="w-full min-h-[48px] px-6 py-3 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-lg font-semibold rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
+      <button id="submit-btn"
+        class="w-full min-h-[52px] px-6 py-3 rounded-2xl font-semibold text-sm
+               bg-amber-500 text-white
+               hover:bg-amber-400 active:scale-[0.98]
+               transition-all duration-150
+               focus:outline-none focus:ring-2 focus:ring-amber-400
+               disabled:opacity-40 disabled:cursor-not-allowed disabled:scale-100">
         Gönder
       </button>
+
     </div>
   </section>
 
   <!-- Teşekkür Ekranı -->
-  <section
-    id="thank-you-screen"
-    class="w-full max-w-sm transition-all duration-300 hidden"
-  >
-    <div class="bg-white rounded-2xl shadow-lg p-8 flex flex-col items-center gap-6">
-      <div class="text-5xl">🙏</div>
-      <h2 class="text-2xl font-bold text-amber-800 text-center">Teşekkürler!</h2>
-      <p class="text-gray-500 text-center text-sm">
-        Geri bildiriminiz için teşekkür ederiz. Görüşleriniz bizim için çok değerli.
-      </p>
+  <section id="thank-you-screen" class="screen hidden w-full max-w-sm">
+    <div class="bg-zinc-800 rounded-3xl p-8 shadow-2xl shadow-black/40 flex flex-col items-center gap-6 text-center">
 
-      <button
-        id="back-btn"
-        class="w-full min-h-[48px] px-6 py-3 bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-lg font-semibold rounded-xl transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-amber-400"
-      >
+      <div class="w-16 h-16 rounded-2xl bg-amber-500/15 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-amber-400" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-white mb-2">Teşekkürler!</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed">
+          Geri bildiriminiz için teşekkür ederiz.<br/>Görüşleriniz bizim için çok değerli.
+        </p>
+      </div>
+
+      <div class="w-full h-px bg-zinc-700"></div>
+
+      <button id="back-btn"
+        class="w-full min-h-[52px] px-6 py-3 rounded-2xl font-semibold text-sm
+               bg-zinc-700 text-zinc-100
+               hover:bg-zinc-600 active:scale-[0.98]
+               transition-all duration-150
+               focus:outline-none focus:ring-2 focus:ring-zinc-500">
         Başa Dön
       </button>
+
     </div>
   </section>
 
@@ -93,11 +158,15 @@
     let selectedCategory = null;
 
     function showScreen(screenId) {
-      const screens = ['welcome-screen', 'form-screen', 'thank-you-screen'];
-      screens.forEach(function(id) {
-        document.getElementById(id).classList.add('hidden');
+      ['welcome-screen', 'form-screen', 'thank-you-screen'].forEach(function(id) {
+        var el = document.getElementById(id);
+        el.classList.add('hidden');
+        el.classList.remove('animate-fadeUp');
       });
-      document.getElementById(screenId).classList.remove('hidden');
+      var target = document.getElementById(screenId);
+      target.classList.remove('hidden');
+      void target.offsetWidth;
+      target.classList.add('animate-fadeUp');
     }
 
     function handleCategorySelect(category) {
@@ -105,24 +174,14 @@
       if (category === 'sikayet') {
         document.getElementById('form-title').textContent = 'Şikayetinizi Yazın';
         document.getElementById('feedback-text').placeholder = 'Yaşadığınız sorunu kısaca anlatın...';
-      } else if (category === 'oneri') {
+      } else {
         document.getElementById('form-title').textContent = 'Önerinizi Yazın';
         document.getElementById('feedback-text').placeholder = 'Fikrinizi bizimle paylaşın...';
       }
+      document.getElementById('feedback-text').value = '';
+      document.getElementById('error-msg').classList.add('hidden');
       showScreen('form-screen');
     }
-
-    document.getElementById('btn-sikayet').addEventListener('click', function() {
-      handleCategorySelect('sikayet');
-    });
-
-    document.getElementById('btn-oneri').addEventListener('click', function() {
-      handleCategorySelect('oneri');
-    });
-
-    document.getElementById('back-btn').addEventListener('click', function() {
-      showScreen('welcome-screen');
-    });
 
     function formatDate(date) {
       var gun  = String(date.getDate()).padStart(2, '0');
@@ -133,10 +192,25 @@
       return gun + '/' + ay + '/' + yil + ' ' + saat + ':' + dak;
     }
 
+    async function sendFeedback(payload) {
+      if (!GAS_API_URL) {
+        console.error('GAS_API_URL tanımlı değil');
+        var errorEl = document.getElementById('error-msg');
+        errorEl.textContent = "Yapılandırma hatası: API URL'si tanımlı değil.";
+        errorEl.classList.remove('hidden');
+        return;
+      }
+      await fetch(GAS_API_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(payload)
+      });
+    }
+
     async function handleFormSubmit(event) {
       event.preventDefault();
       var mesajMetni = document.getElementById('feedback-text').value.trim();
-      var errorEl = document.getElementById('error-msg');
+      var errorEl   = document.getElementById('error-msg');
       var submitBtn = document.getElementById('submit-btn');
 
       if (!mesajMetni) {
@@ -168,24 +242,11 @@
       }
     }
 
-    document.getElementById('submit-btn').addEventListener('click', function(event) {
-      handleFormSubmit(event);
-    });
-
-    async function sendFeedback(payload) {
-      if (!GAS_API_URL) {
-        console.error('GAS_API_URL tanımlı değil');
-        var errorEl = document.getElementById('error-msg');
-        errorEl.textContent = "Yapılandırma hatası: API URL'si tanımlı değil.";
-        errorEl.classList.remove('hidden');
-        return;
-      }
-      await fetch(GAS_API_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(payload)
-      });
-    }
+    document.getElementById('btn-sikayet').addEventListener('click', function() { handleCategorySelect('sikayet'); });
+    document.getElementById('btn-oneri').addEventListener('click', function() { handleCategorySelect('oneri'); });
+    document.getElementById('submit-btn').addEventListener('click', function(e) { handleFormSubmit(e); });
+    document.getElementById('back-btn').addEventListener('click', function() { showScreen('welcome-screen'); });
+    document.getElementById('back-to-welcome-btn').addEventListener('click', function() { showScreen('welcome-screen'); });
   </script>
 </body>
 </html>
